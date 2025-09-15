@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server'
 import { uploadFile } from '@/lib/aws/s3'
+import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(req: NextRequest) {
   try {
@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
     const file = formData.get('file')
 
     if (!(file instanceof File)) {
-      return NextResponse.json({ error: 'Arquivo inválido' }, { status: 400 })
+      return NextResponse.json({ error: 'Invalid file' }, { status: 400 })
     }
 
     const arrayBuffer = await file.arrayBuffer()
@@ -20,6 +20,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url })
   } catch (error) {
     console.error(error)
-    return NextResponse.json({ error: 'Erro no upload' }, { status: 500 })
+    return NextResponse.json({ error: 'Upload failed' }, { status: 500 })
   }
 }
